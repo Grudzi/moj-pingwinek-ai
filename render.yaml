@@ -3,13 +3,13 @@ services:
     name: moj-pingwinek-ai
     runtime: node
     plan: free
-    buildCommand: bash build.sh
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
-      - key: OPENAI_MODEL
-        value: gpt-5.5
+      - key: NODE_VERSION
+        value: 20
       - key: OPENAI_API_KEY
         sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.5

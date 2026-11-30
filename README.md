@@ -1,30 +1,20 @@
-# Mój Pingwinek AI — pakiet do publikacji z Androida
+# Mój Pingwinek AI
 
-## Wgrywanie na GitHub z telefonu
-1. Utwórz nowe repozytorium na GitHub, najlepiej **Private**, np. `moj-pingwinek-ai`.
-2. W repozytorium wybierz **Add file → Upload files**.
-3. Wgraj te cztery pliki z tego pakietu: `app.zip`, `build.sh`, `render.yaml`, `README.md`.
-4. Zatwierdź przyciskiem **Commit changes**. Ważne: pliki muszą być bezpośrednio w głównym katalogu repozytorium.
-
-`app.zip` zawiera cały kod aplikacji. `build.sh` rozpakowuje go podczas budowania na Render, więc nie musisz ręcznie przesyłać folderu `public`.
+Mobilna aplikacja webowa (PWA) z prostym interfejsem rozmowy.
 
 ## Wdrożenie na Render
-1. Zaloguj się do Render i połącz GitHub: https://dashboard.render.com/
-2. Wybierz **New + → Blueprint**.
-3. Wybierz repozytorium `moj-pingwinek-ai` i zatwierdź wdrożenie.
-4. Gdy Render poprosi o `OPENAI_API_KEY`, wklej klucz API utworzony na https://platform.openai.com/api-keys . Jeśli nie poprosi, otwórz usługę → **Environment** → **Add Environment Variable** i dodaj `OPENAI_API_KEY`.
-5. Zapisz zmiany i wykonaj ponowne wdrożenie, jeśli Render o to poprosi.
+Repozytorium zawiera plik `render.yaml`. W Render wybierz **New + → Blueprint**, połącz GitHub i wskaż to repozytorium. Render odczyta konfigurację i utworzy usługę webową.
 
-## Test
-Po wdrożeniu otwórz `https://TWOJA-NAZWA.onrender.com/api/health`. Powinno pojawić się `ok: true` i `aiConfigured: true`. Następnie otwórz adres główny aplikacji.
+Po utworzeniu usługi dodaj w **Environment**:
+- `OPENAI_API_KEY` – klucz API OpenAI (sekret, nie commituj go do repozytorium)
+- `OPENAI_MODEL` – model dostępny na Twoim koncie API, domyślnie `gpt-5.5`
 
-## Instalacja na Androidzie
-1. Otwórz adres aplikacji w Chrome.
-2. Dotknij menu `⋮`.
-3. Wybierz **Zainstaluj aplikację** lub **Dodaj do ekranu głównego**.
+Zapisz zmiany i wykonaj redeploy. Sprawdź `/api/health`.
 
-## Bezpieczeństwo i koszty
-- Nie wpisuj klucza API do GitHub, plików aplikacji ani rozmowy z asystentem. Dodaj go wyłącznie w Render → Environment.
-- Klucz API jest oddzielny od subskrypcji ChatGPT. API może generować osobne opłaty zależne od użycia.
-- Repozytorium może pozostać prywatne; przy łączeniu Render nadaj mu dostęp do tego repozytorium.
-- Darmowa usługa Render może usypiać się po okresie bezczynności.
+## Lokalnie
+Wymaga Node.js 20+. Uruchom `npm install`, ustaw zmienne środowiskowe, następnie `npm start`.
+
+## Android
+Po wdrożeniu pod HTTPS otwórz adres w Chrome na Androidzie → menu ⋮ → **Zainstaluj aplikację** / **Dodaj do ekranu głównego**.
+
+Uwaga: rozmowa AI wymaga ważnego klucza API i modelu dostępnego w projekcie API. Rozpoznawanie mowy zależy od przeglądarki. Dane rozmów są obecnie lokalne na urządzeniu.
