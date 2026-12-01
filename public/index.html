@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e98eb3"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Mój Pingwinek AI</title>
+<style>
+:root{--pink:#ef8eb5;--pink-deep:#dc6f9d;--ink:#46313d;--glass:rgba(255,244,249,.72);--line:rgba(255,255,255,.82);--shadow:0 12px 40px #5932462b}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#f8e6ee}
+button,input{font:inherit}button{cursor:pointer}.app{height:100svh;min-height:570px;position:relative;overflow:hidden;background:linear-gradient(180deg,#f9dce9,#eacbd9)}
+.scene{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(49,23,37,.12),transparent 45%,rgba(49,23,37,.08)),url('/pingwinek-hero.jpg');background-size:cover;background-position:center 37%;filter:saturate(1.06)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,230,240,.12),transparent 48%,rgba(255,224,237,.18))}
+.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;padding:7px 17px 7px 8px;border:1px solid var(--line);border-radius:50px;background:rgba(255,244,249,.69);backdrop-filter:blur(14px);box-shadow:0 6px 24px #69384a18;max-width:80%}
+.avatar{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd8e7,#e98bb2);font-size:29px;border:2px solid white;flex-shrink:0}
+.brand b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand small{opacity:.72;font-size:12px}
+.round{border:1px solid white;background:var(--glass);backdrop-filter:blur(12px);border-radius:50%;width:43px;height:43px;font-size:20px;color:var(--ink);box-shadow:0 4px 14px #5932461b}
+.greeting{position:absolute;right:5%;top:105px;z-index:2;background:#fff0f7e8;border:1px solid white;border-radius:30px 30px 8px 30px;padding:15px 20px;max-width:250px;font-size:clamp(16px,2.1vw,24px);box-shadow:0 8px 30px #68354b20;transform:rotate(2deg)}
+.greeting span{color:#d9679a;font-size:27px;display:block;text-align:right}
+.side{position:absolute;z-index:3;top:35%;display:flex;flex-direction:column;gap:7px}.left{left:16px}.right{right:16px}
+.action{display:flex;align-items:center;gap:10px;min-width:139px;padding:10px 13px;border-radius:20px;border:1px solid var(--line);background:rgba(255,239,247,.58);backdrop-filter:blur(12px);color:#fff;text-shadow:0 1px 5px #4c2639aa;font-weight:650;font-size:14px;transition:.18s}
+.action:hover,.action.active{background:#f18eb8e8;transform:translateX(2px)}.action .ico{font-size:23px;width:27px;text-align:center}
+.emotions{min-width:86px;align-items:center;flex-direction:column;gap:2px;padding:7px 7px;font-size:11px;text-shadow:none;color:var(--ink)}
+.emotions .face{font-size:28px}.emotions.active{background:#ffe0ed}
+.pet-caption{position:absolute;z-index:2;bottom:115px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,245,249,.76);border:1px solid white;border-radius:25px;padding:8px 15px;backdrop-filter:blur(12px);font-size:13px;box-shadow:0 5px 20px #5d31421c}
+.composer{position:absolute;z-index:5;bottom:calc(13px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 30px));display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #fff;background:rgba(255,244,249,.8);backdrop-filter:blur(16px);border-radius:40px;box-shadow:var(--shadow)}
+.composer button{border:0;background:transparent;font-size:22px;color:#8e6678;cursor:pointer;width:39px;height:42px;flex-shrink:0}
+.composer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:14px}
+.composer .send{width:46px;height:46px;border-radius:50%;background:var(--pink);color:white;font-size:22px;box-shadow:0 4px 12px #d66e9b55}
+.panel,.modal{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 28px));max-height:76svh;overflow:auto;background:#fff8fb;border:1px solid white;border-radius:25px;padding:20px;box-shadow:0 20px 70px #42203366;display:none}
+.panel.show,.modal.show{display:block}.panel h2,.modal h2{margin:0 42px 12px 0;font-size:21px}
+.close{position:absolute;right:14px;top:13px;border:0;background:#fbe2ed;border-radius:50%;width:32px;height:32px;font-size:19px}
+.chatlog{display:flex;flex-direction:column;gap:9px;max-height:42svh;overflow:auto;padding:6px 0 12px}
+.msg{max-width:87%;padding:10px 13px;border-radius:17px;background:#f9e3ed;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:#f3a5c4;color:#442b38}
+.chat-compose{display:flex;gap:7px}.chat-compose input,.field{min-width:0;flex:1;padding:11px 13px;border:1px solid #f0cbd9;border-radius:14px;background:white;outline:none;color:var(--ink)}
+.primary{border:0;border-radius:14px;background:var(--pink);color:white;font-weight:700;padding:11px 15px}
+.soft{border:1px solid #efccda;background:#fff0f6;color:var(--ink);border-radius:13px;padding:10px 13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hint{font-size:12px;opacity:.72;line-height:1.45}.setting{padding:12px 0;border-bottom:1px solid #f2dce5}
+@media(max-width:650px){
+ .top{padding-left:10px;padding-right:10px}.brand{padding-right:11px}.avatar{width:43px;height:43px}.brand b{font-size:14px}.greeting{top:92px;right:10px;max-width:180px;font-size:15px;padding:11px 14px}
+ .side{top:auto;bottom:calc(93px + env(safe-area-inset-bottom));gap:5px}.left{left:7px}.right{right:7px}
+ .action{min-width:0;padding:7px 9px;border-radius:16px;font-size:11px;gap:5px}.action .ico{font-size:19px;width:21px}
+ .emotions{width:60px;padding:5px 3px;font-size:9px}.emotions .face{font-size:23px}
+ .pet-caption{bottom:calc(83px + env(safe-area-inset-bottom));font-size:11px;padding:7px 11px}
+ .composer{width:calc(100% - 18px);padding:5px 7px;bottom:calc(8px + env(safe-area-inset-bottom));gap:4px}.composer input{font-size:12px}.composer button{width:33px;font-size:20px}.composer .send{width:41px;height:41px}
+}
+@media(max-height:700px) and (max-width:650px){.side{bottom:calc(82px + env(safe-area-inset-bottom))}.action{padding:5px 7px}.emotions .face{font-size:20px}}
+</style></head>
+<body><main class="app">
+<div class="scene"></div>
+<header class="top">
+ <div class="brand"><div class="avatar">🐧</div><div><b id="brandName">Mój Pingwinek AI 💗</b><small id="brandSub">Zawsze przy Tobie!</small></div></div>
+ <button class="round" id="settings" aria-label="Ustawienia">⚙</button>
+</header>
+<div class="greeting" id="greeting">Cześć! 😊<br>Miło Cię widzieć!<span>♡</span></div>
+<nav class="side left">
+ <button class="action" data-action="chat"><span class="ico">☻</span>Rozmawiaj</button>
+ <button class="action" data-action="game"><span class="ico">🎮</span>Zagraj</button>
+ <button class="action" data-action="music"><span class="ico">♫</span>Posłuchaj</button>
+ <button class="action" data-action="hug"><span class="ico">♥</span>Przytul</button>
+ <button class="action" data-action="rest"><span class="ico">☾</span>Odpocznij</button>
+</nav>
+<nav class="side right">
+ <button class="action emotions" data-mood="Radość"><span class="face">😊</span>Radość</button>
+ <button class="action emotions" data-mood="Całusek"><span class="face">😘</span>Całusek</button>
+ <button class="action emotions" data-mood="Zdziwienie"><span class="face">😮</span>Zdziwienie</button>
+ <button class="action emotions" data-mood="Sen"><span class="face">😴</span>Sen</button>
+ <button class="action emotions" data-mood="Śmiech"><span class="face">😂</span>Śmiech</button>
+</nav>
+<div class="pet-caption" id="status">🐧 Pingwinek czeka na Ciebie</div>
+<div class="composer"><button id="photo" title="Dodaj zdjęcie">▧</button><button id="mic" title="Mów do pingwinka">🎙</button><input id="message" placeholder="Porozmawiaj ze swoim pingwinkiem..." autocomplete="off"><button class="send" id="send" title="Wyślij">➤</button></div>
+<section class="panel" id="panel"><button class="close" id="close">×</button><h2 id="panelTitle">Rozmowa</h2><div id="panelBody"></div></section>
+<section class="modal" id="nameModal"><h2>Jak ma nazywać się Twój pingwinek? 🐧</h2><p>Wybierz imię dla swojego nowego przyjaciela. Zawsze możesz je później zmienić.</p><input class="field" id="nameInput" maxlength="24" placeholder="Np. Puszek"><div class="row" style="margin-top:13px"><button class="primary" id="saveName">Zapisz imię 💗</button><button class="soft" id="skipName">Później</button></div></section>
+</main>
+<script src="/app.js"></script></body></html>
